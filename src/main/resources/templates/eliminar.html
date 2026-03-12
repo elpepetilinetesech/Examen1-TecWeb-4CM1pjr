@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar paciente</title>
+</head>
+<body>
+
+<h2>¿Estás seguro de que deseas eliminar a este paciente?</h2>
+
+<form th:action="@{/borrar}" th:object="${paciente}" method="post">
+
+    <label>ID:</label>
+    <input type="number" th:field="*{id}" readonly>
+    <br><br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" readonly>
+    <br><br>
+
+    <label>Edad:</label>
+    <input type="number" th:field="*{edad}" readonly>
+    <br><br>
+
+    <label>Género:</label>
+    <input type="text" th:field="*{genero}" readonly>
+    <br><br>
+
+    <label>Teléfono:</label>
+    <input type="text" th:field="*{telefono}" readonly>
+    <br><br>
+
+    <button type="submit">Eliminar</button>
+    <a th:href="@{/lista}">
+        <button type="button">Cancelar</button>
+    </a>
+
+</form>
+
+</body>
+</html>

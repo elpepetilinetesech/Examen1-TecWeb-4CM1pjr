@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar paciente</title>
+</head>
+<body>
+
+<h2>Editar Registro de Paciente</h2>
+
+<form th:action="@{/actualizar}" th:object="${paciente}" method="post">
+
+    <label>ID:</label>
+    <input type="number" th:field="*{id}" readonly>
+    <br><br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required>
+    <br><br>
+
+    <label>Edad:</label>
+    <input type="number" th:field="*{edad}" required>
+    <br><br>
+
+    <label>Género:</label>
+    <input type="text" th:field="*{genero}" required>
+    <br><br>
+
+    <label>Teléfono:</label>
+    <input type="text" th:field="*{telefono}" required>
+    <br><br>
+
+    <button type="submit">Actualizar</button>
+    <a th:href="@{/lista}">
+        <button type="button">Cancelar</button>
+    </a>
+
+</form>
+
+</body>
+</html>

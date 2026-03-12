@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CREAR REGISTRO PACIENTE</title>
+</head>
+
+<body>
+
+<h2>Registrar Nuevo Paciente</h2>
+
+<form th:action="@{/guardar}" th:object="${paciente}" method="post">
+
+    <label>ID:</label>
+    <input type="number" th:field="*{id}" required>
+    <br><br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required>
+    <br><br>
+
+    <label>Edad:</label>
+    <input type="number" th:field="*{edad}" required>
+    <br><br>
+
+    <label>Género:</label>
+    <input type="text" th:field="*{genero}" required>
+    <br><br>
+
+    <label>Teléfono:</label>
+    <input type="text" th:field="*{telefono}" required>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+    <a th:href="@{/lista}">
+        <button type="button">Cancelar</button>
+    </a>
+
+</form>
+
+
+</body>
+</html>
